@@ -23,7 +23,7 @@ Planted on purpose:
 
 ## answer-keys/export_crosswalk.csv
 
-The intended match for every export row: `platform`, `platform_id`, `file_line`, `gift_id`, `donor_id`, `status` (`matched`, `alex_story`, `alex_story_duplicate`, `cross_platform_duplicate`) and `note`. Use it to score a deduplication step. Don't put it in a prompt.
+The intended match for every export row: `platform`, `platform_id`, `file_line`, `gift_id`, `donor_id`, `status` (`matched`, `alex_story`, `alex_story_duplicate`, `cross_platform_duplicate`) and `note`. `python tools/score_dedupe.py your_duplicates.csv` scores a deduplication step against it. Don't put it in a prompt.
 
 ## donor_replies.jsonl
 

@@ -219,7 +219,7 @@ OPPS = [
      "2026-12-03", ""),
     ("OPP-203", "Read the research FAQ page and flag anything unclear", "P2", 15, "editing", True,
      "any time before the due date", "2026-12-31", "CTO", "Got 15 minutes? Read our research FAQ and tell us which question you'd still have.",
-     "2026-12-01", ""),
+     "2026-11-20", ""),
     ("OPP-301", "Photograph a partner place's storefront for its listing", "P3", 30, "photography", False,
      "any time the place is open", "2026-12-31", "CRO", "If you're near one of our partner places, could you take two photos of the front for its listing? No people in the shots, please.",
      "2026-11-16", ""),
