@@ -31,12 +31,12 @@ Open `http://127.0.0.1:8787/` to list every endpoint. The full description is in
 
 Member side:
 
-- `POST /redemptions` with `{"reward_id": "...", "check_in": false}` returns a code like `QW-7F3K` that lasts 15 minutes. The mock doesn't check points.
+- `POST /redemptions` with `{"reward_id": "...", "check_in": false}` returns a code like `QW-7F3K` that lasts 15 minutes. The mock doesn't check points. The 15 minutes run on the real clock (`created_at` and `expires_at` are real UTC times), not the scenario clock, so moving the scenario clock doesn't expire a code.
 - `POST /redemptions/{id}/cancel`
 
 Counter side. A code only works at the place that issued it, and a code from another place looks exactly like an unknown code:
 
-- `GET /staff/places/{place_id}/codes/{code}` returns the code, the reward's title and description, the status (`active`, `used`, `expired`, `cancelled`), the expiry time and when it was used. It never returns anything about the member. Codes are matched without regard to case or spaces, and a badly typed code is just `unknown_code`.
+- `GET /staff/places/{place_id}/codes/{code}` returns the code, the reward's title and description, the status (`active`, `used`, `expired`, `cancelled`), the expiry time and when it was used. It never returns anything about the member. Codes are matched without regard to case, spaces or the dash (`qw 7f3k` and `QW7F3K` both find `QW-7F3K`), and a badly typed code is just `unknown_code`.
 - `POST /staff/places/{place_id}/codes/{code}/redeem` marks the code used. Using it again returns `409`.
 
 ## Try it

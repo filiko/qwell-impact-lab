@@ -5,8 +5,10 @@ You can build with any language. This is the shortest route in Python.
 ## 1. Install the SDK
 
 ```
-pip install anthropic
+python -m pip install --upgrade "anthropic>=2"
 ```
+
+Use this line even if you installed `anthropic` before: the example needs a 2026 release of the SDK, and an older copy fails with `unexpected keyword argument 'fallbacks'`.
 
 The SDK needs Python 3.10 or newer. (The pack's own tools and mock API work on 3.9 and need nothing installed.) For JavaScript or TypeScript, use `npm install @anthropic-ai/sdk` instead.
 
@@ -16,7 +18,7 @@ Use the Console account and Organization you set up for the event. The event's A
 
 - **Sign-in:** run `ant auth login` (Anthropic's command-line tool) and approve in the browser. The SDK picks the sign-in up with no key in your code. Install steps for `ant` are at platform.claude.com/docs (search for "CLI").
 - **API key:** create a key in the Console under Settings → API keys, then set it in your terminal:
-  - macOS and Linux: `export ANTHROPIC_API_KEY=...`
+  - macOS, Linux and Git Bash on Windows: `export ANTHROPIC_API_KEY=...`
   - Windows PowerShell: `$env:ANTHROPIC_API_KEY="..."`
 
 Never put a key in your code or commit it. The repo's `.gitignore` already skips `.env` files.

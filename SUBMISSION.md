@@ -112,5 +112,6 @@ Baseline staff time is unverified, so measure it in the pilot.
 ## 10. Repo
 
 - Repo URL:
+- MIT License in the repo's root (required for judging; copy [`LICENSE`](LICENSE) from this pack): yes / no
 - Commit or tag to judge:
 - Screenshots or a short video (optional):

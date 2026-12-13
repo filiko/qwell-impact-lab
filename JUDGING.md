@@ -47,7 +47,7 @@ These come from the QWELL team's overall challenge page ([`briefs/team-draft/00-
 
 ## What judges look for in each track
 
-There are two sets of briefs until QWELL picks one at the December 9 dry run, so each track lists both. Judge a team against the brief it chose.
+Each track lists two sets of briefs, and a team may build from either. Judge a team against the brief it chose.
 
 ### Modern Organization Operations
 

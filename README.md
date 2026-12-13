@@ -2,7 +2,7 @@
 
 **Monday, December 14, 2026 · 5 to 9 pm · Station Austin · with QWELL Community Foundation**
 
-One evening, four real problems from QWELL, an Austin nonprofit building tools for the LGBTQIA+ community. Its first app is **GREATER**, for finding and vouching for places where people are welcome. Small teams build a working prototype with Claude, and everything built tonight is open source and donated to QWELL.
+One evening, four real problems from QWELL, an Austin nonprofit building tools for the LGBTQIA+ community. Its first app is **GREATER**, for finding and vouching for places where people are welcome. Small teams build a working prototype with Claude, and everything built tonight is open source and donated to QWELL. To be judged, a project must be released under the MIT License: copy this repo's [`LICENSE`](LICENSE) into your repo's root.
 
 Hosted by Damon Bodine and Ian Kiku, presented by Claude Community Events.
 

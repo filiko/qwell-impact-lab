@@ -2,7 +2,7 @@
 
 These files are the "AI Revised Briefs" section of the QWELL team's Planning Doc, as it stood on December 8, 2026, copied into markdown. QWELL's partnerships lead wrote them by merging the Executive Director's draft briefs into one format. The wording is the team's own. Only the layout changed in the move to markdown.
 
-The pack's original briefs, [`briefs/01`](../01-modern-organization-operations.md) to [`briefs/04`](../04-privacy-first-by-design.md), were written before these drafts existed. Both sets use the four Luma track names. QWELL chooses which briefs teams get at the dry run on December 9.
+The pack's original briefs, [`briefs/01`](../01-modern-organization-operations.md) to [`briefs/04`](../04-privacy-first-by-design.md), were written before these drafts existed. Both sets use the four Luma track names. Teams may build from either set.
 
 The data folders serve both sets. The files the original briefs use stay where [`data/README.md`](../../data/README.md) describes them. The drafts add `data/story/` (the fictional community member Alex), `data/shared/contact_preferences.csv`, `data/org-ops/volunteer-journey/`, `data/fundraising/track2/`, `data/impact/dashboard/` and `data/privacy/recovery/`. Some core files, such as `data/shared/businesses.csv` and `data/org-ops/grants.csv`, are used by both.
 
