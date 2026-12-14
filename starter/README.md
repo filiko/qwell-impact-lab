@@ -58,12 +58,12 @@ claude
 
 ### A first prompt for each track
 
-Name the brief you're building from. Two first prompts per track, one for each set of briefs:
+Each track folder has a `CLAUDE.md` written for the agent. Start with: "Read `tracks/<your track>/CLAUDE.md` and the files it lists. Plan the minimum demo and show me the plan before writing code." Once that works, a first prompt toward the full brief:
 
-- **Modern Organization Operations.** "Read `briefs/01-modern-organization-operations.md` and `data/README.md`. Plan a script that routes every message in `data/org-ops/inbox.jsonl` to a lead and writes a CSV that `tools/score_triage.py` accepts. Don't open the answer key." Or: "Read `briefs/team-draft/01-modern-organization-operations.md` and `data/story/README.md`. Build the smallest workflow that takes Alex's web signup, offers a first task with the reason it fits, and changes the plan when Alex's availability drops."
-- **Revenue and Community Manager Agents.** "Using `data/shared/businesses.csv` and `data/fundraising/do_not_contact.csv`, propose scoring rules for the ten businesses most worth inviting as partners, and list the ones to skip with a reason for each. Show me the rules before writing any drafts." Or: "Read `data/fundraising/track2/README.md`. Load both platform exports, keep one row per gift, and show me which rows you treated as duplicates and why."
-- **Impact Dashboards.** "Build a sponsor impact page for `S004` from the mock API's `/impact/...` endpoints. Treat every null as withheld, and check every number in the summary against the API response." Or: "Read `briefs/team-draft/03-impact-dashboards.md` and `data/impact/dashboard/README.md`. Propose a private leadership view and one external view that read the same weekly totals, and give each metric's definition and denominator."
-- **Privacy-First by Design.** "Write a redaction step for `data/privacy/survey_free_text.jsonl` that runs on this machine before any model call, then score it with `tools/score_redaction.py`." Or: "Read `data/privacy/recovery/README.md`. Sketch a two-device recovery flow against the mock API, and list exactly which fields the recovery service, the research store and the logs each receive."
+- **Modern Organization Operations.** "Read `data/story/README.md`. Build the smallest workflow that takes Alex's web signup, offers a first task with the reason it fits, and changes the plan when Alex's availability drops."
+- **Revenue and Community Manager Agents.** "Read `data/fundraising/track2/README.md`. Load both platform exports, keep one row per gift, and show me which rows you treated as duplicates and why."
+- **Impact Dashboards.** "Read `data/impact/dashboard/README.md`. Propose a private leadership view and one external view that read the same weekly totals, and give each metric's definition and denominator."
+- **Privacy-First by Design.** "Read `data/privacy/recovery/README.md`. Sketch a two-device recovery flow against the mock API, and list exactly which fields the recovery service, the research store and the logs each receive."
 
 Ask for a plan first and read it before Claude writes much code. One evening goes quickly, and a plan that misses a planted case is cheaper to fix than a finished build.
 

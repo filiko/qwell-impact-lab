@@ -57,16 +57,15 @@ Every error is JSON with an `error` field: `400` for a bad body, `404` for somet
 - Points balances aren't tracked.
 - Stats come from a fixed snapshot dated 2026-11-30, the same way the real app serves a daily snapshot.
 
-## Endpoints added for the team's draft briefs
+## Endpoints for the four tracks
 
-`server.py` also loads every file in `ext/`. Each adds one area's endpoints; `GET /` lists all of them (81 in total). The data behind each is described in the README linked here.
+`server.py` also loads every file in `ext/`. Each adds one area's endpoints; `GET /` lists all of them (74 in total). The data behind each is described in the README linked here.
 
 - `/clock`, `/story/alex`, `/contact-preferences`, `/outbox`, `/test-inbox`: the shared scenario clock (it starts at 2026-11-02 09:00 Central and only moves forward; `POST /clock/advance`, `POST /clock/reset`), Alex's story up to the clock, contact preferences as of the clock, and an outbox that records messages, refuses opted-out or paused purposes, and never sends anything. See [`../data/story/README.md`](../data/story/README.md).
 - `/org/...` (track 1): signups, activation, opportunities, onboarding, assignments. See [`../data/org-ops/volunteer-journey/README.md`](../data/org-ops/volunteer-journey/README.md).
 - `/fundraising/...` (track 2): platform exports, replies, program updates, capacity evidence, public sources, campaigns, prospect notes. See [`../data/fundraising/track2/README.md`](../data/fundraising/track2/README.md).
 - `/dashboard/...` (track 3): weekly totals, channels, goals, metrics, release labels, survey aggregates by `?audience=`, population, volunteer activity, service requests, and `POST /dashboard/live-drop` / `reset`. See [`../data/impact/dashboard/README.md`](../data/impact/dashboard/README.md).
 - `/devices/...`, `/recovery/...`, `/research/...`, `/inspect/...`, `/privacy/...` (track 4): the two-phone recovery mock and the field-policy check. See [`../data/privacy/recovery/README.md`](../data/privacy/recovery/README.md).
-- `/redemption/...` (optional side challenge): checkout capabilities, the method per place, restaurant cases and single-use code pools. See [`../data/redemption/README.md`](../data/redemption/README.md).
 
 `openapi.yaml` still describes only the core endpoints above.
 
