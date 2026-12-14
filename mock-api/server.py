@@ -24,7 +24,7 @@ import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlsplit
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I, like the app
@@ -216,13 +216,16 @@ def sponsor_monthly(q, body, sid):
 def create_redemption(q, body):
     """Member side: spend points on a reward and get a 15-minute code. (Points aren't checked in the mock.)"""
     rid = (body or {}).get("reward_id")
-    if rid not in REWARD_BY_ID or not REWARD_BY_ID[rid]["is_active"]:
+    if not isinstance(rid, str) or rid not in REWARD_BY_ID or not REWARD_BY_ID[rid]["is_active"]:
         return 400, {"error": "unknown_or_inactive_reward"}
+    check_in = body.get("check_in", False)
+    if not isinstance(check_in, bool):
+        return 400, {"error": "check_in_must_be_boolean"}
     with LOCK:
         expire_old()
         t = now()
         red = {"id": secrets.token_hex(8), "reward_id": rid, "place_id": REWARD_BY_ID[rid]["place_id"], "code": new_code(),
-               "check_in": bool((body or {}).get("check_in", False)), "status": "active", "created_at": t.isoformat(),
+               "check_in": check_in, "status": "active", "created_at": t.isoformat(),
                "expires_at": (t + dt.timedelta(seconds=REDEEM_SECONDS)).isoformat(), "used_at": None}
         REDEMPTIONS[red["id"]] = red
     return 201, {**red, "rewards": reward_view(REWARD_BY_ID[rid])}
@@ -247,9 +250,11 @@ CODE_FORMAT = re.compile(r"^QW-[A-Z0-9]{4}$")
 def _find_code(pid, code):
     """Codes are matched without regard to case, spaces or the dash. Anything that isn't
     a code issued at this place, including a badly typed one, is simply unknown."""
-    flat = re.sub(r"[\s-]", "", code).upper()
+    if not code.isascii():  # Unicode uppercasing can turn look-alikes into valid letters.
+        return None
+    flat = code.replace(" ", "").replace("-", "").upper()
     code = f"{flat[:2]}-{flat[2:]}"
-    if not CODE_FORMAT.match(code):
+    if not CODE_FORMAT.fullmatch(code):
         return None
     return next((r for r in REDEMPTIONS.values() if r["code"] == code and r["place_id"] == pid), None)
 
@@ -323,7 +328,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def _dispatch(self, method):
-        url = urlparse(self.path)
+        url = urlsplit(self.path)  # Keep semicolons in the last path segment.
         q = {k: v[0] for k, v in parse_qs(url.query).items()}
         body = None
         if method == "POST":
@@ -341,10 +346,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {"error": "invalid_json"})
             if not isinstance(body, dict):
                 return self._send(400, {"error": "body_must_be_a_json_object"})
+        # An encoded slash inside a code must never become a route separator.
+        if "%2f" in url.path.lower():
+            return self._send(404, {"error": "no_such_endpoint", "see": "/"})
         path = unquote(url.path).rstrip("/") or "/"
         allowed = False
         for m, pat, fn in ROUTES:
-            mt = pat.match(path)
+            mt = pat.fullmatch(path)
             if mt and m != method:
                 allowed = True
             if m == method and mt:
@@ -376,6 +384,11 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class MockServer(ThreadingHTTPServer):
+    # Allow a roomful of clients to connect while the handler threads start.
+    request_queue_size = 128
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="127.0.0.1")
@@ -384,7 +397,7 @@ def main():
     a = ap.parse_args()
     global REDEEM_SECONDS
     REDEEM_SECONDS = a.code_seconds
-    srv = ThreadingHTTPServer((a.host, a.port), Handler)
+    srv = MockServer((a.host, a.port), Handler)
     print(f"GREATER mock API on http://{a.host}:{a.port}  (synthetic data, {len(PLACES)} places, {len(REWARDS)} rewards)")
     try:
         srv.serve_forever()

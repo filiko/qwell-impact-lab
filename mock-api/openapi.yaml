@@ -111,7 +111,7 @@ paths:
                 check_in: { type: boolean, default: false }
       responses:
         "201": { description: Issued, content: { application/json: { schema: { $ref: "#/components/schemas/Redemption" } } } }
-        "400": { description: Unknown or inactive reward }
+        "400": { description: Unknown or inactive reward or non-boolean check_in }
   /redemptions/{id}/cancel:
     post:
       tags: [redemptions]
